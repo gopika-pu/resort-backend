@@ -7,8 +7,12 @@ import bookingRoutes from "./routes/booking.routes";
 dotenv.config();
 const app = express();
 
+// ✅ CORS middleware (place here, before routes)
+app.use(cors({
+  origin: "https://resort-booking-app-woad.vercel.app" // your Vercel frontend URL
+}));
+
 // middlewares
-app.use(cors());
 app.use(express.json());
 
 // routes
